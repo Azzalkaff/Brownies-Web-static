@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Fasya Brownies Panggang - Fudgy & Premium  Brownies</title>
+    
+    <!-- Google Fonts - Distinctive typography for cottagecore aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        chocolate: {
+                            50: '#F5F3F1',
+                            100: '#EBE7E3',
+                            200: '#D7CFC7',
+                            300: '#C3B7AB',
+                            400: '#9B8578',
+                            500: '#3E2723',
+                            600: '#2C1B18',
+                            700: '#1F1210',
+                            800: '#140C0A',
+                            900: '#0A0605',
+                        },
+                        cream: {
+                            50: '#FFFEF9',
+                            100: '#FDFCF3',
+                            200: '#F5F5DC',
+                            300: '#EEE8C4',
+                            400: '#E5D9A8',
+                            500: '#D4C69A',
+                        },
+                        gold: {
+                            400: '#F3D799',
+                            500: '#DAA520',
+                            600: '#B8860B',
+                        },
+                        sage: {
+                            100: '#E8EDE7',
+                            200: '#D1DBD0',
+                            300: '#A8B9A5',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'serif'],
+                        'body': ['"Crimson Text"', 'serif'],
+                        'handwritten': ['"Dancing Script"', 'cursive'],
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 800 800\"%3E%3Cg fill=\"none\" stroke=\"%23A8968C\" stroke-width=\"1\" opacity=\"0.1\"%3E%3Cpath d=\"M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126.5 879.5 40 599-197 493 102 382-31 229 126.5 79.5-69-63\"%3E%3C/path%3E%3Cpath d=\"M-31 229L237 261 390 382 603 493 308.5 537.5 101.5 381.5M370 905L295 764\"%3E%3C/path%3E%3Cpath d=\"M520 660L578 842 731 737 840 599 603 493 520 660 295 764 309 538 390 382 539 269 769 229 577.5 41.5 370 105 295 -36 126.5 79.5 237 261 102 382 40 599 -69 737 127 880\"%3E%3C/path%3E%3Cpath d=\"M520-140L578.5 42.5 731-63M603 493L539 269 237 261 370 105M902 382L539 269M390 382L102 382\"%3E%3C/path%3E%3Cpath d=\"M-222 42L126.5 79.5 370 105 539 269 577.5 41.5 927 80 769 229 902 382 603 493 731 737M295-36L577.5 41.5M578 842L295 764M40-201L127 80M102 382L-261 269\"%3E%3C/path%3E%3C/g%3E%3Cg fill=\"%23C4A57B\" opacity=\"0.05\"%3E%3Ccircle cx=\"769\" cy=\"229\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"539\" cy=\"269\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"603\" cy=\"493\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"731\" cy=\"737\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"520\" cy=\"660\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"309\" cy=\"538\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"295\" cy=\"764\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"40\" cy=\"599\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"102\" cy=\"382\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"127\" cy=\"80\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"370\" cy=\"105\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"578\" cy=\"42\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"237\" cy=\"261\" r=\"5\"%3E%3C/circle%3E%3Ccircle cx=\"390\" cy=\"382\" r=\"5\"%3E%3C/circle%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Crimson Text', serif;
+            background-color: #FFFEF9;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 800 800"%3E%3Cg fill="none" stroke="%23A8968C" stroke-width="1" opacity="0.1"%3E%3Cpath d="M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126.5 879.5 40 599-197 493 102 382-31 229 126.5 79.5-69-63"%3E%3C/path%3E%3Cpath d="M-31 229L237 261 390 382 603 493 308.5 537.5 101.5 381.5M370 905L295 764"%3E%3C/path%3E%3Cpath d="M520 660L578 842 731 737 840 599 603 493 520 660 295 764 309 538 390 382 539 269 769 229 577.5 41.5 370 105 295 -36 126.5 79.5 237 261 102 382 40 599 -69 737 127 880"%3E%3C/path%3E%3Cpath d="M520-140L578.5 42.5 731-63M603 493L539 269 237 261 370 105M902 382L539 269M390 382L102 382"%3E%3C/path%3E%3Cpath d="M-222 42L126.5 79.5 370 105 539 269 577.5 41.5 927 80 769 229 902 382 603 493 731 737M295-36L577.5 41.5M578 842L295 764M40-201L127 80M102 382L-261 269"%3E%3C/path%3E%3C/g%3E%3Cg fill="%23C4A57B" opacity="0.05"%3E%3Ccircle cx="769" cy="229" r="5"%3E%3C/circle%3E%3Ccircle cx="539" cy="269" r="5"%3E%3C/circle%3E%3Ccircle cx="603" cy="493" r="5"%3E%3C/circle%3E%3Ccircle cx="731" cy="737" r="5"%3E%3C/circle%3E%3Ccircle cx="520" cy="660" r="5"%3E%3C/circle%3E%3Ccircle cx="309" cy="538" r="5"%3E%3C/circle%3E%3Ccircle cx="295" cy="764" r="5"%3E%3C/circle%3E%3Ccircle cx="40" cy="599" r="5"%3E%3C/circle%3E%3Ccircle cx="102" cy="382" r="5"%3E%3C/circle%3E%3Ccircle cx="127" cy="80" r="5"%3E%3C/circle%3E%3Ccircle cx="370" cy="105" r="5"%3E%3C/circle%3E%3Ccircle cx="578" cy="42" r="5"%3E%3C/circle%3E%3Ccircle cx="237" cy="261" r="5"%3E%3C/circle%3E%3Ccircle cx="390" cy="382" r="5"%3E%3C/circle%3E%3C/g%3E%3C/svg%3E');
+        }
+        
+        .handwritten-accent {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Custom decorative elements */
+        .vintage-border {
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .vintage-border::before,
+        .vintage-border::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-color: #DAA520;
+        }
+        
+        .vintage-border::before {
+            top: 0;
+            left: 0;
+            border-top: 2px solid;
+            border-left: 2px solid;
+        }
+        
+        .vintage-border::after {
+            bottom: 0;
+            right: 0;
+            border-bottom: 2px solid;
+            border-right: 2px solid;
+        }
+
+        /* Hover effects for cards */
+        .brownie-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #FFFEF9 0%, #F5F3F1 100%);
+        }
+        
+        .brownie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(62, 39, 35, 0.15);
+        }
+
+        /* Decorative flourish SVG */
+        .flourish {
+            opacity: 0.3;
+        }
+
+        /* Custom button animations */
+        .btn-primary {
+            background: linear-gradient(135deg, #3E2723 0%, #2C1B18 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(218, 165, 32, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.4);
+        }
+
+        /* Floating animation for WhatsApp button */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Paper texture overlay */
+        .paper-overlay {
+            position: relative;
+        }
+
+        .paper-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(168, 150, 140, 0.03) 0px,
+                    transparent 1px,
+                    transparent 2px,
+                    rgba(168, 150, 140, 0.03) 3px
+                );
+            pointer-events: none;
+        }
+
+        /* Staggered fade-in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-fade > * {
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .stagger-fade > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-fade > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-fade > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-fade > *:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+
+<body x-data="{
+    mobileMenuOpen: false,
+    cart: 0,
+    addToCart(productName) {
+        this.cart++;
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: productName + ' ditambahkan ke keranjang!',
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true,
+            background: '#F5F3F1',
+            color: '#3E2723',
+            iconColor: '#DAA520',
+        });
+    },
+    showOrderModal() {
+        Swal.fire({
+            title: 'Pilih Metode Pemesanan',
+            html: `
+                <div class='space-y-4 mt-4'>
+                    <button onclick='orderWhatsApp()' class='w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 flex items-center justify-center gap-2'>
+                        <svg class='w-6 h-6' fill='currentColor' viewBox='0 0 24 24'><path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/></svg>
+                        Pesan via WhatsApp
+                    </button>
+                    <button onclick='orderDelivery()' class='w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 flex items-center justify-center gap-2'>
+                        <svg class='w-6 h-6' fill='currentColor' viewBox='0 0 24 24'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>
+                        Pesan via GoFood/GrabFood
+                    </button>
+                </div>
+            `,
+            showConfirmButton: false,
+            showCloseButton: true,
+            background: '#F5F3F1',
+            customClass: {
+                popup: 'rounded-xl shadow-2xl'
+            }
+        });
+    }
+}" class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream-50/95 backdrop-blur-md shadow-md paper-overlay">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-chocolate-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    <div>
+                        <h1 class="font-display text-2xl font-bold text-chocolate-600">Brownies Panggang</h1>
+                        <p class="text-xs text-chocolate-400 handwritten-accent">Fudgy & Premium</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Home</a>
+                    <a href="#products" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Produk</a>
+                    <a href="#testimonials" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Testimoni</a>
+                    <a href="#contact" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Kontak</a>
+                    
+                    <!-- Cart Icon -->
+                    <div class="relative">
+                        <svg class="w-6 h-6 text-chocolate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span x-show="cart > 0" x-text="cart" class="absolute -top-2 -right-2 bg-gold-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"></span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-chocolate-600 focus:outline-none">
+                    <svg x-show="!mobileMenuOpen" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg x-show="mobileMenuOpen" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-1"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-1"
+                 class="md:hidden pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" @click="mobileMenuOpen = false" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Home</a>
+                    <a href="#products" @click="mobileMenuOpen = false" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Produk</a>
+                    <a href="#testimonials" @click="mobileMenuOpen = false" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Testimoni</a>
+                    <a href="#contact" @click="mobileMenuOpen = false" class="text-chocolate-600 hover:text-gold-600 transition font-semibold text-lg">Kontak</a>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-chocolate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="text-chocolate-600 font-semibold">Keranjang: <span x-text="cart"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=2000" 
+                 alt="Premium Brownies" 
+                 class="w-full h-full object-cover"
+                 data-aos="zoom-in"
+                 data-aos-duration="1500">
+            <div class="absolute inset-0 bg-gradient-to-br from-chocolate-900/80 via-chocolate-700/70 to-chocolate-500/60"></div>
+            
+            <!-- Decorative SVG Elements -->
+            <svg class="absolute top-20 left-10 w-32 h-32 text-gold-400/20 flourish" viewBox="0 0 100 100">
+                <path d="M50,10 Q70,30 50,50 Q30,30 50,10" fill="currentColor"/>
+                <path d="M50,50 Q70,70 50,90 Q30,70 50,50" fill="currentColor"/>
+            </svg>
+            <svg class="absolute bottom-20 right-10 w-40 h-40 text-gold-400/20 flourish" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center stagger-fade">
+            <div class="vintage-border inline-block">
+                <h2 class="font-handwritten text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-gold-400 mb-4">
+                    Fasya Brownies
+                </h2>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl md:text-5xl text-cream-100 mb-6 italic">
+                Si legit yang selalu ngangenin
+            </h3>
+            <p class="font-body text-xl sm:text-2xl text-cream-200 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Dibuat dengan lap baju bekas.
+            </p>
+            <button @click="showOrderModal()" class="btn-primary text-white font-display font-semibold text-xl px-10 py-4 rounded-full shadow-2xl relative z-10">
+                Pesan Sekarang
+            </button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-cream-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-sage-100 paper-overlay">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-chocolate-600 font-bold mb-4" data-aos="fade-up">
+                    Mengapa Memilih Kami?
+                </h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-cream-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <svg class="w-12 h-12 text-gold-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-chocolate-600 font-semibold mb-3">Premium Butter</h3>
+                    <p class="text-chocolate-500 text-lg">Menggunakan mentega pilihan premium untuk tekstur lembut dan rasa yang kaya.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-cream-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <svg class="w-12 h-12 text-gold-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-chocolate-600 font-semibold mb-3">100% Halal</h3>
+                    <p class="text-chocolate-500 text-lg">Semua bahan dijamin halal dan aman untuk dikonsumsi seluruh keluarga.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-cream-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <svg class="w-12 h-12 text-gold-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-chocolate-600 font-semibold mb-3">Selalu Fresh</h3>
+                    <p class="text-chocolate-500 text-lg">Dibuat fresh setiap hari untuk menjaga kualitas dan kelezatan maksimal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-cream-50 paper-overlay">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-handwritten text-5xl md:text-6xl text-chocolate-600 mb-4" data-aos="fade-up">
+                    Menu Spesial Kami
+                </h2>
+                <p class="font-body text-xl text-chocolate-500 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    Pilihan brownies premium dengan berbagai varian rasa yang menggugah selera
+                </p>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="brownie-card rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?q=80&w=600" 
+                             alt="Choco Cheese Brownies" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-gold-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Best Seller
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-2xl text-chocolate-600 font-bold mb-2">Choco Cheese</h3>
+                        <p class="text-chocolate-500 mb-4 text-base">Perpaduan sempurna cokelat fudgy dengan cream cheese yang creamy.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display text-2xl text-gold-600 font-bold">Rp 45.000</span>
+                            <span class="text-sm text-chocolate-400">/ box</span>
+                        </div>
+                        <button @click="addToCart('Choco Cheese')" class="w-full bg-chocolate-500 hover:bg-chocolate-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
+                            Tambah ke Pesanan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="brownie-card rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600" 
+                             alt="Original Fudgy Brownies" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-2xl text-chocolate-600 font-bold mb-2">Original Fudgy</h3>
+                        <p class="text-chocolate-500 mb-4 text-base">Klasik yang tak lekang waktu. Fudgy, lembut, dan penuh cokelat.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display text-2xl text-gold-600 font-bold">Rp 38.000</span>
+                            <span class="text-sm text-chocolate-400">/ box</span>
+                        </div>
+                        <button @click="addToCart('Original Fudgy')" class="w-full bg-chocolate-500 hover:bg-chocolate-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
+                            Tambah ke Pesanan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="brownie-card rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600" 
+                             alt="Nutella Oreo Brownies" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-chocolate-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            New
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-2xl text-chocolate-600 font-bold mb-2">Nutella Oreo</h3>
+                        <p class="text-chocolate-500 mb-4 text-base">Kombinasi mewah nutella creamy dengan crunch oreo yang addictive.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display text-2xl text-gold-600 font-bold">Rp 52.000</span>
+                            <span class="text-sm text-chocolate-400">/ box</span>
+                        </div>
+                        <button @click="addToCart('Nutella Oreo')" class="w-full bg-chocolate-500 hover:bg-chocolate-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
+                            Tambah ke Pesanan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="brownie-card rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1589710313893-d29eaf16eb0b?q=80&w=600" 
+                             alt="Red Velvet Brownies" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-2xl text-chocolate-600 font-bold mb-2">Red Velvet</h3>
+                        <p class="text-chocolate-500 mb-4 text-base">Brownies cantik dengan cream cheese frosting yang lembut.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display text-2xl text-gold-600 font-bold">Rp 48.000</span>
+                            <span class="text-sm text-chocolate-400">/ box</span>
+                        </div>
+                        <button @click="addToCart('Red Velvet')" class="w-full bg-chocolate-500 hover:bg-chocolate-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
+                            Tambah ke Pesanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gradient-to-br from-chocolate-100 to-sage-100 paper-overlay">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-chocolate-600 font-bold mb-4" data-aos="fade-up">
+                    Kata Mereka
+                </h2>
+                <p class="font-body text-xl text-chocolate-500" data-aos="fade-up" data-aos-delay="100">
+                    Testimoni pelanggan setia kami
+                </p>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-cream-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 bg-gold-400 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            S
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-display text-lg font-semibold text-chocolate-600">Zalfa Hira</h4>
+                            <div class="flex text-gold-500">
+                                ★★★★★
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-chocolate-500 italic text-base leading-relaxed">
+                        "Brownies paling enak yang pernah saya coba! Fudgy-nya pas banget, tidak terlalu manis. Anak-anak saya ketagihan!"
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-cream-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 bg-gold-400 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-display text-lg font-semibold text-chocolate-600">Pria Solo</h4>
+                            <div class="flex text-gold-500">
+                                ★★★★★
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-chocolate-500 italic text-base leading-relaxed">
+                        "Saya sudah order berkali-kali untuk acara kantor. Selalu habis! Packaging-nya juga premium, cocok untuk kado."
+                    </p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-cream-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 bg-gold-400 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            L
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-display text-lg font-semibold text-chocolate-600">Prabowo Wit wit</h4>
+                            <div class="flex text-gold-500">
+                                ★★★★★
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-chocolate-500 italic text-base leading-relaxed">
+                        "Choco Cheese nya juara! Kombinasi brownies dengan cream cheese bikin nagih. Harga worth it banget untuk kualitas premium."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Maps Section -->
+    <section class="py-20 bg-cream-50 paper-overlay">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl md:text-5xl text-chocolate-600 font-bold mb-4" data-aos="fade-up">
+                    Lokasi Kami
+                </h2>
+                <p class="font-body text-xl text-chocolate-500" data-aos="fade-up" data-aos-delay="100">
+                    Alhamdulillah wa syukurillah
+                </p>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Google Maps Embed -->
+            <div class="max-w-5xl mx-auto" data-aos="zoom-in" data-aos-delay="200">
+                <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-gold-400/30">
+                    
+                    <!-- PASTE IFRAME GOOGLE MAPS ANDA DI SINI -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5333741681834!2d107.66070397399785!3d-6.946231993053918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e99109d76d7b%3A0x1a72dd5c657b8ebf!2sFasya%20Brownies%20Panggang!5e0!3m2!1sid!2sus!4v1770528807622!5m2!1sid!2sus"
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <!-- AKHIR IFRAME -->
+                    
+                </div>
+                
+                <!-- Info Alamat -->
+                <div class="mt-8 bg-white rounded-xl p-6 shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-gold-600 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-display text-lg font-semibold text-chocolate-600 mb-1">Alamat</h3>
+                                <p class="text-chocolate-500">Jl. Mars Bar. II No.1, 40286</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-gold-600 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-display text-lg font-semibold text-chocolate-600 mb-1">Jam Buka</h3>
+                                <p class="text-chocolate-500">Senin - Sabtu: 09:00 - 21:00</p>
+                                <p class="text-chocolate-500">Minggu: 10:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-chocolate-600 text-cream-100 py-16 paper-overlay">
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-chocolate-600 text-cream-100 py-16 paper-overlay">
+	
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- About -->
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-gold-400">Brownies Panggang</h3>
+                    <p class="text-cream-200 mb-4 leading-relaxed">
+                        Fasya Brownies Panggang, dibuat dengan lap baju bekas
+                    </p>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-gold-400">Hubungi Kami</h3>
+                    <div class="space-y-3 text-cream-200">
+                        <p class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Jl. Mars Bar. II No.1, Manjahlega, Kec. Rancasari, Kota Bandung, Jawa Barat 40286, Indonesia
+                        </p>
+                        <p class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                            +62 812-718-282-19
+                        </p>
+                        <p class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            hilmy.ferdiansyah.com
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-gold-400">Ikuti Kami</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-cream-100 hover:bg-gold-400 text-chocolate-600 w-12 h-12 rounded-full flex items-center justify-center transition duration-300 shadow-md hover:shadow-lg">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="bg-cream-100 hover:bg-gold-400 text-chocolate-600 w-12 h-12 rounded-full flex items-center justify-center transition duration-300 shadow-md hover:shadow-lg">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="bg-cream-100 hover:bg-gold-400 text-chocolate-600 w-12 h-12 rounded-full flex items-center justify-center transition duration-300 shadow-md hover:shadow-lg">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-cream-200 mb-2">Jam Operasional:</p>
+                        <p class="text-gold-400 font-semibold">Senin - Sabtu: 09:00 - 21:00</p>
+                        <p class="text-gold-400 font-semibold">Minggu: 10:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-cream-300/30 pt-8 text-center">
+                <p class="text-cream-200">
+                    &copy; 2021 Brownies Panggang. Crafted with <span class="text-gold-400">♥</span> for brownie lovers.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281271828219?text=Halo,%20saya%20ingin%20pesan%20brownies%20premium!" 
+       target="_blank"
+       class="fixed bottom-8 right-8 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:shadow-3xl transition-all duration-300 z-50 float-animation group">
+        <svg class="w-8 h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- AOS Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+        });
+
+        // Global functions for SweetAlert2 buttons
+        function orderWhatsApp() {
+            window.open('https://wa.me/6281271828219?text=Halo,%20saya%20ingin%20pesan%20brownies%20premium!', '_blank');
+            Swal.close();
+        }
+
+        function orderDelivery() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Pesan via Delivery App',
+                html: `
+                    <p class="mb-4">Kami tersedia di:</p>
+                    <div class="space-y-3">
+                        <a href="#" class="block bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                            GoFood
+                        </a>
+                        <a href="#" class="block bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                            GrabFood
+                        </a>
+                    </div>
+                `,
+                showConfirmButton: false,
+                showCloseButton: true,
+                background: '#F5F3F1',
+            });
+        }
+    </script>
+</body>
+</html>
